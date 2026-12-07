@@ -1,3 +1,10 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@theme {
+  --font-display: "Tangerine", cursive;
+  --font-sans: "Archivo Variable", sans-serif;
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
