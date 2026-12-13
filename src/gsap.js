@@ -85,16 +85,17 @@ export function initAnimations() {
     }
 
     // cartes mechaniques
+
     if (document.querySelector(".carte-jeu")) {
       gsap.from(".carte-jeu", {
-        y: 50,
+        y: 40,
         opacity: 0,
         duration: 0.7,
         stagger: 0.2,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: ".carte-jeu",
-          start: "top 80%",
+          trigger: "#section-mecaniques",
+          start: "top 85%",
           once: true,
         },
       });

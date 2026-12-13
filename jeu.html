@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <link
       rel="icon"
-      type="image/svg+xml"
-      href="src\assets\images\unicorn_logo.png"
+      type="image/png"
+      href="./src/assets/images/unicorn_logo.png"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Le Jeu — Chasse à la Perle</title>
@@ -17,7 +17,12 @@
     <header class="navbar bg-base-200 px-4 lg:px-8 shadow-sm sticky top-0 z-50">
       <div class="navbar-start">
         <div class="dropdown">
-          <div tabindex="0" role="button" class="btn btn-ghost md:hidden">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost md:hidden"
+            aria-label="Menu"
+          >
             <i data-lucide="menu" class="w-5 h-5"></i>
           </div>
           <ul
@@ -53,12 +58,20 @@
       <!--audio-->
 
       <div class="navbar-end gap-2">
-        <button id="btn-audio" class="btn btn-circle btn-ghost" title="Musique">
+        <button
+          id="btn-audio"
+          class="btn btn-circle btn-ghost"
+          title="Musique"
+          aria-label="Musique"
+        >
           <i data-lucide="volume-x" class="w-5 h-5"></i>
         </button>
         <!-- theme dark -->
 
-        <label class="swap swap-rotate btn btn-circle btn-ghost">
+        <label
+          class="swap swap-rotate btn btn-circle btn-ghost"
+          aria-label="Changer de thème"
+        >
           <input
             type="checkbox"
             id="theme-toggle"
@@ -74,12 +87,13 @@
     <!-- main -->
     <main id="page-jeu" class="grow">
       <!--intro -->
-      <section class="container mx-auto px-4 py-16 text-center max-w-4xl">
+      <section class="container mx-auto px-4 pt-12 pb-6 text-center max-w-4xl">
         <!-- little bunny -->
         <i
           id="svg-lapin"
           data-lucide="rabbit"
           class="w-16 h-16 mx-auto mb-4 text-primary"
+          aria-hidden="true"
         ></i>
 
         <h1 class="font-display text-6xl md:text-8xl font-bold mb-4">
@@ -93,40 +107,66 @@
       </section>
 
       <!-- mecaniques -->
-      <section class="container mx-auto px-4 py-10 max-w-6xl">
-        <h2 class="font-display text-5xl font-bold text-center mb-10">
-          Les mécaniques
-        </h2>
+      <section
+        id="section-mecaniques"
+        class="container mx-auto px-4 py-8 max-w-6xl"
+      >
+        <div class="text-center mb-6">
+          <span
+            class="badge badge-primary badge-outline mb-2 uppercase tracking-widest text-xs font-bold px-4 py-3"
+          >
+            Gameplay
+          </span>
+          <h2
+            class="font-display text-6xl md:text-7xl font-bold text-primary drop-shadow-sm"
+          >
+            Les mécaniques
+          </h2>
+          <div class="w-24 h-1 bg-primary/40 rounded-full mx-auto mt-2"></div>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="carte-jeu card bg-base-200 shadow-md">
-            <div class="card-body items-center text-center">
-              <i data-lucide="compass" class="w-10 h-10 text-primary mb-2"></i>
-              <h3 class="card-title text-xl">Exploration</h3>
+          <article
+            class="carte-jeu card bg-base-200/90 border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="card-body items-center text-center gap-3">
+              <div class="p-4 rounded-full bg-primary/15 text-primary">
+                <i data-lucide="compass" class="w-8 h-8"></i>
+              </div>
+              <h3 class="card-title font-display text-4xl font-bold">
+                Exploration
+              </h3>
               <p class="opacity-85">
                 Explorez deux îles flottantes remplies de trésors cachés.
               </p>
             </div>
           </article>
 
-          <article class="carte-jeu card bg-base-200 shadow-md">
-            <div class="card-body items-center text-center">
-              <i data-lucide="sparkles" class="w-10 h-10 text-primary mb-2"></i>
-              <h3 class="card-title text-xl">Collecte de gemmes</h3>
+          <article
+            class="carte-jeu card bg-base-200/90 border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="card-body items-center text-center gap-3">
+              <div class="p-4 rounded-full bg-primary/15 text-primary">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+              </div>
+              <h3 class="card-title font-display text-4xl font-bold">
+                Collecte de gemmes
+              </h3>
               <p class="opacity-85">
-                Trouvez toutes les gemmes eparpillées dans le niveau pour
+                Trouvez toutes les gemmes éparpillées dans le niveau pour
                 débloquer le portail vers le monde des Échos!
               </p>
             </div>
           </article>
 
-          <article class="carte-jeu card bg-base-200 shadow-md">
-            <div class="card-body items-center text-center">
-              <i
-                data-lucide="shield-alert"
-                class="w-10 h-10 text-primary mb-2"
-              ></i>
-              <h3 class="card-title text-xl">Défis</h3>
+          <article
+            class="carte-jeu card bg-base-200/90 border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="card-body items-center text-center gap-3">
+              <div class="p-4 rounded-full bg-primary/15 text-primary">
+                <i data-lucide="shield-alert" class="w-8 h-8"></i>
+              </div>
+              <h3 class="card-title font-display text-4xl font-bold">Défis</h3>
               <p class="opacity-85">
                 Se battre courageusement contre les Échos pour venir au secours
                 de votre licorne Perle!
@@ -136,204 +176,449 @@
         </div>
       </section>
 
-    <!-- commandes -->
-<section
-  id="section-commandes"
-  class="container mx-auto px-4 py-16 max-w-4xl"
->
-  <h2 class="font-display text-5xl font-bold text-center mb-10">
-    Commandes
-  </h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch mt-12">
-    <!-- WASD -->
-    <div
-      class="card relative overflow-visible bg-base-200/80 border border-primary/20 shadow-lg h-full"
-    >
-      <!-- kitty -->
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 512 512"
-        class="w-20 h-20 absolute -top-16 left-1/2 -translate-x-1/2 z-10 pointer-events-none drop-shadow-md"
-        
+      <!-- commandes -->
+      <section
+        id="section-commandes"
+        class="bg-base-200/40 border-y border-primary/15 py-10 mt-4"
       >
-        <defs>
-          <radialGradient id="SVG0dDVabKK" cx="62.6" cy="46.4" r="22.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#ffb0c0"/><stop offset=".85" stop-color="#e07090"/><stop offset="1" stop-color="#e07090"/></radialGradient>
-          <radialGradient id="SVGAkBIFe0z" cx="130.6" cy="46.4" r="22.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#ffb0c0"/><stop offset=".85" stop-color="#e07090"/><stop offset="1" stop-color="#e07090"/></radialGradient>
-          <radialGradient id="SVG12DrScPu" cx="81.5" cy="47.8" r="105.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#5a5a68"/><stop offset=".85" stop-color="#16161e"/><stop offset="1" stop-color="#16161e"/></radialGradient>
-          <radialGradient id="SVGonEqzelB" cx="53.5" cy="156.9" r="26.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#9a9aa8"/><stop offset=".85" stop-color="#3a3a48"/><stop offset="1" stop-color="#3a3a48"/></radialGradient>
-          <radialGradient id="SVG3m0rmc9T" cx="137.5" cy="156.9" r="26.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#9a9aa8"/><stop offset=".85" stop-color="#3a3a48"/><stop offset="1" stop-color="#3a3a48"/></radialGradient>
-          <radialGradient id="SVGPfH8HF1E" cx="91" cy="138" r="51.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#9a9aa8"/><stop offset=".85" stop-color="#3a3a48"/><stop offset="1" stop-color="#3a3a48"/></radialGradient>
-          <radialGradient id="SVGZ9d8Ucyt" cx="97.8" cy="126.7" r="12.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#ffc0cc"/><stop offset=".85" stop-color="#e0708a"/><stop offset="1" stop-color="#e0708a"/></radialGradient>
-        </defs>
-        <g transform="matrix(2.8 0 0 2.8 -21.82 -24.72)">
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="M34 108a66 66 0 1 0 132 0a66 66 0 1 0-132 0Z"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="m44 84l4-62l44 30Zm112 0l-4-62l-44 30Z"/>
-          <path fill="url(#SVG12DrScPu)" d="M34 108a66 66 0 1 0 132 0a66 66 0 1 0-132 0"/>
-          <path fill="url(#SVG12DrScPu)" d="m44 84l4-62l44 30Z"/>
-          <path fill="url(#SVG12DrScPu)" d="m156 84l-4-62l-44 30Z"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="m54 66l2-28l22 16Z"/>
-          <path fill="url(#SVG0dDVabKK)" d="m54 66l2-28l22 16Z"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="m146 66l-2-28l-22 16Z"/>
-          <path fill="url(#SVGAkBIFe0z)" d="m146 66l-2-28l-22 16Z"/>
-          <ellipse cx="72" cy="70" fill="#fff" opacity=".6" rx="18" ry="9" transform="rotate(-20 72 70)"/>
-          <circle cx="100" cy="108" r="64.2" fill="none" stroke="#8a8a9e" stroke-width="3.5" opacity=".85"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="M42 164q0-17 16-17t16 17q0 16-16 16t-16-16Z"/>
-          <path fill="url(#SVGonEqzelB)" d="M42 164q0-17 16-17t16 17q0 16-16 16t-16-16"/>
-          <path fill="none" stroke="#24160a" stroke-linecap="round" stroke-width="2.5" d="M53 168v9m10-9v9" opacity=".8"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="M126 164q0-17 16-17t16 17q0 16-16 16t-16-16Z"/>
-          <path fill="url(#SVG3m0rmc9T)" d="M126 164q0-17 16-17t16 17q0 16-16 16t-16-16"/>
-          <path fill="none" stroke="#24160a" stroke-linecap="round" stroke-width="2.5" d="M137 168v9m10-9v9" opacity=".8"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="M68 138a32 24 0 1 0 64 0a32 24 0 1 0-64 0Z"/>
-          <path fill="url(#SVGPfH8HF1E)" d="M68 138a32 24 0 1 0 64 0a32 24 0 1 0-64 0"/>
-          <ellipse cx="78" cy="100" fill="#fff" stroke="#24160a" stroke-width="4" rx="11" ry="14"/>
-          <ellipse cx="78" cy="102" fill="#24160a" rx="6.5" ry="8.5"/>
-          <circle cx="80.5" cy="98" r="2.6" fill="#fff"/>
-          <ellipse cx="122" cy="100" fill="#fff" stroke="#24160a" stroke-width="4" rx="11" ry="14"/>
-          <ellipse cx="122" cy="102" fill="#24160a" rx="6.5" ry="8.5"/>
-          <circle cx="124.5" cy="98" r="2.6" fill="#fff"/>
-          <path fill="#24160a" stroke="#24160a" stroke-linejoin="round" stroke-width="9" d="M92 124h16l-8 9Z"/>
-          <path fill="url(#SVGZ9d8Ucyt)" d="M92 124h16l-8 9Z"/>
-          <path fill="none" stroke="#24160a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M86 142q7 10 14 0q7 10 14 0"/>
-          <path fill="none" stroke="#24160a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m70 134l-36-6m36 14l-36 6m96-14l36-6m-36 14l36 6"/>
-        </g>
-      </svg>
-
-      <div class="card-body items-center justify-center text-center gap-6 py-8">
-        <div class="flex items-center gap-2 text-primary">
-          <i data-lucide="move" class="w-5 h-5"></i>
-          <p class="font-bold uppercase tracking-wider text-sm">
-            Déplacement
-          </p>
-        </div>
-
-        <div class="flex flex-col items-center gap-2">
-          <kbd
-            class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
-          >
-            W
-          </kbd>
-          <div class="flex gap-2">
-            <kbd
-              class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+        <div class="container mx-auto px-4 max-w-4xl">
+          <div class="text-center mb-14">
+            <span
+              class="badge badge-secondary badge-outline mb-2 uppercase tracking-widest text-xs font-bold px-4 py-3"
             >
-              A
-            </kbd>
-            <kbd
-              class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+              Contrôles
+            </span>
+            <h2
+              class="font-display text-6xl md:text-7xl font-bold text-primary drop-shadow-sm"
             >
-              S
-            </kbd>
-            <kbd
-              class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
-            >
-              D
-            </kbd>
+              Commandes
+            </h2>
+            <div class="w-24 h-1 bg-primary/40 rounded-full mx-auto mt-2"></div>
           </div>
-        </div>
 
-        <p class="text-sm opacity-75">
-          Utilisez les touches <strong>W A S D</strong> pour se déplacer.
-        </p>
-      </div>
-    </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <!-- WASD -->
+            <div
+              class="card relative overflow-visible bg-base-100 border border-primary/25 shadow-xl h-full"
+            >
+              <!-- kitty -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 512 512"
+                class="w-20 h-20 absolute -top-16 left-1/2 -translate-x-1/2 z-10 pointer-events-none drop-shadow-md"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient
+                    id="SVG0dDVabKK"
+                    cx="62.6"
+                    cy="46.4"
+                    r="22.4"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#ffb0c0" />
+                    <stop offset=".85" stop-color="#e07090" />
+                    <stop offset="1" stop-color="#e07090" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVGAkBIFe0z"
+                    cx="130.6"
+                    cy="46.4"
+                    r="22.4"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#ffb0c0" />
+                    <stop offset=".85" stop-color="#e07090" />
+                    <stop offset="1" stop-color="#e07090" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVG12DrScPu"
+                    cx="81.5"
+                    cy="47.8"
+                    r="105.6"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#5a5a68" />
+                    <stop offset=".85" stop-color="#16161e" />
+                    <stop offset="1" stop-color="#16161e" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVGonEqzelB"
+                    cx="53.5"
+                    cy="156.9"
+                    r="26.4"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#9a9aa8" />
+                    <stop offset=".85" stop-color="#3a3a48" />
+                    <stop offset="1" stop-color="#3a3a48" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVG3m0rmc9T"
+                    cx="137.5"
+                    cy="156.9"
+                    r="26.4"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#9a9aa8" />
+                    <stop offset=".85" stop-color="#3a3a48" />
+                    <stop offset="1" stop-color="#3a3a48" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVGPfH8HF1E"
+                    cx="91"
+                    cy="138"
+                    r="51.2"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#9a9aa8" />
+                    <stop offset=".85" stop-color="#3a3a48" />
+                    <stop offset="1" stop-color="#3a3a48" />
+                  </radialGradient>
+                  <radialGradient
+                    id="SVGZ9d8Ucyt"
+                    cx="97.8"
+                    cy="126.7"
+                    r="12.8"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#fff" />
+                    <stop offset=".28" stop-color="#ffc0cc" />
+                    <stop offset=".85" stop-color="#e0708a" />
+                    <stop offset="1" stop-color="#e0708a" />
+                  </radialGradient>
+                </defs>
+                <g transform="matrix(2.8 0 0 2.8 -21.82 -24.72)">
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="M34 108a66 66 0 1 0 132 0a66 66 0 1 0-132 0Z"
+                  />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="m44 84l4-62l44 30Zm112 0l-4-62l-44 30Z"
+                  />
+                  <path
+                    fill="url(#SVG12DrScPu)"
+                    d="M34 108a66 66 0 1 0 132 0a66 66 0 1 0-132 0"
+                  />
+                  <path fill="url(#SVG12DrScPu)" d="m44 84l4-62l44 30Z" />
+                  <path fill="url(#SVG12DrScPu)" d="m156 84l-4-62l-44 30Z" />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="m54 66l2-28l22 16Z"
+                  />
+                  <path fill="url(#SVG0dDVabKK)" d="m54 66l2-28l22 16Z" />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="m146 66l-2-28l-22 16Z"
+                  />
+                  <path fill="url(#SVGAkBIFe0z)" d="m146 66l-2-28l-22 16Z" />
+                  <ellipse
+                    cx="72"
+                    cy="70"
+                    fill="#fff"
+                    opacity=".6"
+                    rx="18"
+                    ry="9"
+                    transform="rotate(-20 72 70)"
+                  />
+                  <circle
+                    cx="100"
+                    cy="108"
+                    r="64.2"
+                    fill="none"
+                    stroke="#8a8a9e"
+                    stroke-width="3.5"
+                    opacity=".85"
+                  />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="M42 164q0-17 16-17t16 17q0 16-16 16t-16-16Z"
+                  />
+                  <path
+                    fill="url(#SVGonEqzelB)"
+                    d="M42 164q0-17 16-17t16 17q0 16-16 16t-16-16"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#24160a"
+                    stroke-linecap="round"
+                    stroke-width="2.5"
+                    d="M53 168v9m10-9v9"
+                    opacity=".8"
+                  />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="M126 164q0-17 16-17t16 17q0 16-16 16t-16-16Z"
+                  />
+                  <path
+                    fill="url(#SVG3m0rmc9T)"
+                    d="M126 164q0-17 16-17t16 17q0 16-16 16t-16-16"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#24160a"
+                    stroke-linecap="round"
+                    stroke-width="2.5"
+                    d="M137 168v9m10-9v9"
+                    opacity=".8"
+                  />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="M68 138a32 24 0 1 0 64 0a32 24 0 1 0-64 0Z"
+                  />
+                  <path
+                    fill="url(#SVGPfH8HF1E)"
+                    d="M68 138a32 24 0 1 0 64 0a32 24 0 1 0-64 0"
+                  />
+                  <ellipse
+                    cx="78"
+                    cy="100"
+                    fill="#fff"
+                    stroke="#24160a"
+                    stroke-width="4"
+                    rx="11"
+                    ry="14"
+                  />
+                  <ellipse cx="78" cy="102" fill="#24160a" rx="6.5" ry="8.5" />
+                  <circle cx="80.5" cy="98" r="2.6" fill="#fff" />
+                  <ellipse
+                    cx="122"
+                    cy="100"
+                    fill="#fff"
+                    stroke="#24160a"
+                    stroke-width="4"
+                    rx="11"
+                    ry="14"
+                  />
+                  <ellipse cx="122" cy="102" fill="#24160a" rx="6.5" ry="8.5" />
+                  <circle cx="124.5" cy="98" r="2.6" fill="#fff" />
+                  <path
+                    fill="#24160a"
+                    stroke="#24160a"
+                    stroke-linejoin="round"
+                    stroke-width="9"
+                    d="M92 124h16l-8 9Z"
+                  />
+                  <path fill="url(#SVGZ9d8Ucyt)" d="M92 124h16l-8 9Z" />
+                  <path
+                    fill="none"
+                    stroke="#24160a"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="4"
+                    d="M86 142q7 10 14 0q7 10 14 0"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#24160a"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="3"
+                    d="m70 134l-36-6m36 14l-36 6m96-14l36-6m-36 14l36 6"
+                  />
+                </g>
+              </svg>
 
-    
+              <div
+                class="card-body items-center justify-center text-center gap-6 py-8"
+              >
+                <div class="flex items-center gap-2 text-primary">
+                  <i data-lucide="move" class="w-5 h-5"></i>
+                  <p class="font-display text-4xl font-bold">Déplacement</p>
+                </div>
 
-          <!-- actions -->
-          <ul class="space-y-4 w-full">
-  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
-    <span>Sauter</span>
-    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
-      Espace
-    </kbd>
-  </li>
-  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
-    <span>Ramasser</span>
-    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
-      Se rapprocher
-    </kbd>
-  </li>
-  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
-    <span>Menu Pause</span>
-    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
-      Échap
-    </kbd>
-  </li>
-  <li class="flex items-center justify-between gap-4">
-    <span>Combattre</span>
-    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
-      Clic droit
-    </kbd>
-  </li>
-</ul>
+                <div class="flex flex-col items-center gap-2">
+                  <kbd
+                    class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-200 border-primary/30 shadow-sm"
+                    >W</kbd
+                  >
+                  <div class="flex gap-2">
+                    <kbd
+                      class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-200 border-primary/30 shadow-sm"
+                      >A</kbd
+                    >
+                    <kbd
+                      class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-200 border-primary/30 shadow-sm"
+                      >S</kbd
+                    >
+                    <kbd
+                      class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-200 border-primary/30 shadow-sm"
+                      >D</kbd
+                    >
+                  </div>
+                </div>
+
+                <p class="text-sm opacity-75">
+                  Utilisez les touches <strong>W A S D</strong> pour se
+                  déplacer.
+                </p>
+              </div>
+            </div>
+
+            <!-- actions -->
+            <div
+              class="card bg-base-100 border border-primary/25 shadow-xl h-full"
+            >
+              <div class="card-body justify-center gap-6 py-8">
+                <div
+                  class="flex items-center justify-center gap-2 text-primary"
+                >
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  <p class="font-display text-4xl font-bold">Actions</p>
+                </div>
+
+                <ul class="space-y-4 w-full">
+                  <li
+                    class="flex items-center justify-between gap-4 border-b border-base-300 pb-3"
+                  >
+                    <span>Sauter</span>
+                    <kbd
+                      class="kbd touche-kbd px-4 h-11 font-bold bg-base-200 border-primary/30 shadow-sm whitespace-nowrap"
+                      >Espace</kbd
+                    >
+                  </li>
+                  <li
+                    class="flex items-center justify-between gap-4 border-b border-base-300 pb-3"
+                  >
+                    <span>Ramasser</span>
+                    <kbd
+                      class="kbd touche-kbd px-4 h-11 font-bold bg-base-200 border-primary/30 shadow-sm whitespace-nowrap"
+                      >Se rapprocher</kbd
+                    >
+                  </li>
+                  <li
+                    class="flex items-center justify-between gap-4 border-b border-base-300 pb-3"
+                  >
+                    <span>Menu Pause</span>
+                    <kbd
+                      class="kbd touche-kbd px-4 h-11 font-bold bg-base-200 border-primary/30 shadow-sm whitespace-nowrap"
+                      >Échap</kbd
+                    >
+                  </li>
+                  <li class="flex items-center justify-between gap-4">
+                    <span>Combattre</span>
+                    <kbd
+                      class="kbd touche-kbd px-4 h-11 font-bold bg-base-200 border-primary/30 shadow-sm whitespace-nowrap"
+                      >Clic droit</kbd
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- galerie -->
-      <section class="container mx-auto px-4 py-10 max-w-6xl">
-        <h2 class="font-display text-5xl font-bold text-center mb-10">
-          Aperçu du jeu
-        </h2>
+      <section class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="text-center mb-6">
+          <span
+            class="badge badge-primary badge-outline mb-2 uppercase tracking-widest text-xs font-bold px-4 py-3"
+          >
+            Galerie
+          </span>
+          <h2
+            class="font-display text-6xl md:text-7xl font-bold text-primary drop-shadow-sm"
+          >
+            Aperçu du jeu
+          </h2>
+          <div class="w-24 h-1 bg-primary/40 rounded-full mx-auto mt-2"></div>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+          <figure
+            class="rounded-box overflow-hidden border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-base-200"
+          >
             <img
               src="./src/assets/images/capture_1.webp"
-            
+              alt="Capture d'écran 1 de Chasse à la Perle"
               loading="lazy"
-              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+              class="w-full h-60 object-cover hover:scale-105 transition-transform duration-300"
             />
           </figure>
-          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+          <figure
+            class="rounded-box overflow-hidden border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-base-200"
+          >
             <img
               src="./src/assets/images/capture_2.webp"
-              
+              alt="Capture d'écran 2 de Chasse à la Perle"
               loading="lazy"
-              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+              class="w-full h-60 object-cover hover:scale-105 transition-transform duration-300"
             />
           </figure>
-          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+          <figure
+            class="rounded-box overflow-hidden border border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-base-200"
+          >
             <img
               src="./src/assets/images/capture_3.webp"
               alt="Capture d'écran 3 de Chasse à la Perle"
               loading="lazy"
-              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+              class="w-full h-60 object-cover hover:scale-105 transition-transform duration-300"
             />
           </figure>
         </div>
       </section>
 
-    <!-- Carte itch.io -->
-<section class="container mx-auto px-4 py-16 max-w-2xl">
-  <div id="carte-itch" class="card bg-base-200 shadow-md w-full">
-    <div class="card-body">
-      <h2 class="card-title font-display text-4xl">Chasse à la Perle!</h2>
-      <p>Jouez maintenant!</p>
-
-      <!-- itch.io -->
-      <div class="my-4 w-full overflow-hidden rounded-box">
-        <iframe
-          frameborder="0"
-          src="https://itch.io/embed/5402892?border_width=2&amp;bg_color=f4cdf3&amp;fg_color=a82bf4&amp;link_color=c7e3fe&amp;border_color=ab7cee"
-          width="100%"
-          height="169"
-          title="Widget itch.io — Chasse à la Perle"
+      <!-- Carte itch.io -->
+      <section class="container mx-auto px-4 py-8 max-w-2xl">
+        <div
+          id="carte-itch"
+          class="card bg-base-200 border border-primary/20 shadow-lg w-full"
         >
-          <a href="https://fruitbunniess.itch.io/chasse-a-la-perle">
-            Chasse à la Perle by Fruitbunniess
-          </a>
-        </iframe>
-      </div>
-    </div>
-  </div>
-</section>
+          <div class="card-body">
+            <h2 class="card-title font-display text-5xl font-bold text-primary">
+              Chasse à la Perle!
+            </h2>
+            <p>Jouez maintenant!</p>
+
+            <!-- itch.io -->
+            <div class="my-4 w-full overflow-hidden rounded-box">
+              <iframe
+                frameborder="0"
+                src="https://itch.io/embed/5402892?border_width=2&amp;bg_color=f4cdf3&amp;fg_color=a82bf4&amp;link_color=c7e3fe&amp;border_color=ab7cee"
+                width="100%"
+                height="169"
+                title="Widget itch.io — Chasse à la Perle"
+              >
+                <a href="https://fruitbunniess.itch.io/chasse-a-la-perle">
+                  Chasse à la Perle by Fruitbunniess
+                </a>
+              </iframe>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
 
-    <!-- FOOTER COMMUN -->
+    <!-- FOOTER  -->
     <footer
       class="footer footer-center bg-base-200 text-base-content p-6 text-sm"
     >
