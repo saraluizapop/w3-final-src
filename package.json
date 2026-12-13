@@ -18,6 +18,7 @@
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/tangerine": "^5.3.1",
     "daisyui": "^5.8.3",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "lucide": "^1.91.0"
   }
 }

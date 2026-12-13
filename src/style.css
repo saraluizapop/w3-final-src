@@ -1,5 +1,20 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes:
+    valentine --default,
+    dark --prefersdark;
+}
+
+/* Couleurs personnalisées pour le mode sombre */
+@plugin "daisyui/theme" {
+  name: "dark";
+  --color-base-100: #1a1025; /* Fond principal */
+  --color-base-200: #261836; /* Fond header, footer et cartes */
+  --color-base-content: #f8e8f2; /* Couleur du texte */
+  --color-primary: #ff66a3; /* Boutons btn-primary */
+  --color-secondary: #c084fc; /* Boutons btn-secondary */
+}
+
 @theme {
   --font-display: "Tangerine", cursive;
   --font-sans: "Archivo Variable", sans-serif;
