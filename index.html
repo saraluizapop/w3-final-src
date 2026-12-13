@@ -36,7 +36,7 @@
         <!-- Logo + Titre -->
         <a href="./index.html" class="btn btn-ghost flex items-center gap-2">
           <img
-            src="./src/assets/images/logo.svg"
+            src="./src/assets/images/unicorn_logo.png"
             alt="Logo Chasse à la Perle"
             class="w-8 h-8"
           />
@@ -57,7 +57,7 @@
         </ul>
       </div>
 
-      <!-- Boutons Son + Thème -->
+      <!-- boutons son et thème -->
       <div class="navbar-end gap-2">
         <button
           id="btn-audio"
@@ -84,51 +84,36 @@
       </div>
     </header>
 
-    <!-- MAIN -->
-    <main id="page-accueil" class="flex-grow">
-      <!-- 1. PARALLAXE -->
-      <section
-        id="parallaxe"
-        class="relative h-screen w-full overflow-hidden flex items-center justify-center"
-      >
-        <!--  Ciel -->
+    <main id="page-accueil" class="grow">
+      <!-- parallaxe -->
+      <section id="parallaxe" class="relative h-screen w-full overflow-hidden">
         <img
-          src="./src/assets/images/Parallaxe_fond.webp"
-          alt=""
-          class="parallax-ciel absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          src="./src/assets/images/parallaxe_fond.webp"
+          class="layer-ciel absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
-        <!-- Sol -->
         <img
           src="./src/assets/images/parallaxe_sol.webp"
-          alt=""
-          class="parallax-sol absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          class="layer-sol absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
-        <!--  Plantes -->
         <img
           src="./src/assets/images/parallaxe_plantes.webp"
-          alt=""
-          class="parallax-plantes absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          class="layer-plantes absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
-        <!--  Arbres -->
         <img
           src="./src/assets/images/parallaxe_troncs.webp"
-          alt=""
-          class="parallax-arbres absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          class="layer-troncs absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
         <img
-          src="./src/assets/images/Parallaxe_feuilles.webp"
-          alt=""
-          class="parallax-arbres absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          src="./src/assets/images/parallaxe_feuilles.webp"
+          class="layer-feuilles absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
-        <!--  Licorne -->
         <img
           src="./src/assets/images/parallaxe_licorne.webp"
-          alt=""
-          class="parallax-licorne absolute -top-[10%] left-0 w-full h-[120%] object-cover pointer-events-none"
+          class="layer-licorne absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
       </section>
 
-      <!--  SECTION LANCEMENT -->
+      <!--  lancement -->
       <section class="container mx-auto px-4 py-16">
         <div
           class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-6xl mx-auto"
@@ -148,23 +133,11 @@
                   src="https://itch.io/embed/5402892?border_width=2&amp;bg_color=f4cdf3&amp;fg_color=a82bf4&amp;link_color=c7e3fe&amp;border_color=ab7cee"
                   width="100%"
                   height="169"
-                  title="Widget itch.io — Chasse à la Perle"
                 >
                   <a href="https://fruitbunniess.itch.io/chasse-a-la-perle">
                     Chasse à la Perle by Fruitbunniess
                   </a>
                 </iframe>
-              </div>
-
-              <div class="card-actions justify-end">
-                <a
-                  href="https://fruitbunniess.itch.io/chasse-a-la-perle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary sfx-click"
-                >
-                  Jouer sur itch.io
-                </a>
               </div>
             </div>
           </div>
@@ -176,10 +149,6 @@
             >
               Lancement du jeu
             </h2>
-            <p class="texte-ecriture text-lg opacity-90 min-h-[4rem]">
-              Plongez dans l'univers magique de Chasse à la Perle et partez à
-              l'aventure dès aujourd'hui.
-            </p>
 
             <ul class="space-y-4">
               <li class="flex items-center gap-3">
@@ -217,7 +186,7 @@
       class="footer footer-center bg-base-200 text-base-content p-6 text-sm"
     >
       <div>
-        <p>Projet étudiant réalisé par Prénom Nom.</p>
+        <p>Projet étudiant réalisé par Sara Pop.</p>
         <p>Techniques d'intégration multimédia, Collège Montmorency.</p>
         <p>Non affilié aux titulaires des droits.</p>
       </div>

@@ -5,45 +5,30 @@ import { TextPlugin } from "gsap/TextPlugin";
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
 export function initAnimations() {
-  // 1. Parallaxe 5 couches bloquée (pinned) jusqu'à la fin de l'animation
   if (document.querySelector("#parallaxe")) {
-    if (document.querySelector(".hero-anim")) {
-      const tlIntro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tlIntro.from(".hero-anim", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-      });
-    }
+    const tlParallaxe = gsap
+      .timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: "#parallaxe",
+          start: "top top",
+          end: "+=1000",
+          scrub: 1,
+          pin: true,
+        },
+      })
+      .to(".layer-ciel", { scale: 1.05 })
+      .to(".layer-sol", { scale: 1.12 }, "<")
+      .to(".layer-plantes", { scale: 1.22 }, "<")
+      .to(".layer-troncs", { scale: 1.35 }, "<")
+      .to(".layer-feuilles", { scale: 1.5 }, "<");
 
-    const tlParallaxe = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#parallaxe",
-        start: "top top",
-        end: "+=1200",
-        scrub: 1,
-        pin: true,
-      },
-    });
-
-    tlParallaxe
-      .to(".parallax-ciel", { yPercent: 20, ease: "none" }, 0)
-      .to(".parallax-sol", { yPercent: 12, ease: "none" }, 0)
-      .to(".parallax-plantes", { yPercent: 6, ease: "none" }, 0)
-      .to(".parallax-arbres", { yPercent: 2, ease: "none" }, 0)
-      .to(".parallax-licorne", { yPercent: -10, ease: "none" }, 0);
-
-    if (document.querySelector(".parallax-texte")) {
-      tlParallaxe.to(
-        ".parallax-texte",
-        { yPercent: 30, opacity: 0, ease: "none" },
-        0,
-      );
+    if (document.querySelector(".layer-licorne")) {
+      tlParallaxe.to(".layer-licorne", { scale: 1.45 }, "<");
     }
   }
 
-  // 2. Apparition de la carte itch.io au scroll (ScrollTrigger #2)
+  //  carte itch.io
   if (document.querySelector("#carte-itch")) {
     gsap.from("#carte-itch", {
       y: 80,
@@ -59,7 +44,7 @@ export function initAnimations() {
     });
   }
 
-  // 3. Effet d'écriture déclenché seulement quand on scroll dessus (TextPlugin)
+  // typewriter text
   const textesEcriture = document.querySelectorAll(".texte-ecriture");
   if (textesEcriture.length > 0) {
     const contenus = [];
