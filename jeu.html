@@ -1,85 +1,295 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="valentine">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="src\assets\images\unicorn_logo.png"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chasse à la Perle</title>
+    <title>Le Jeu — Chasse à la Perle</title>
   </head>
-  <body class="min-h-screen flex flex-col font-sans">
-    <!-- HEADER -->
-    <header class="navbar bg-base-200 px-4 shadow-sm">
+  <body
+    class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content"
+  >
+    <!-- Header + header mobile-->
+    <header class="navbar bg-base-200 px-4 lg:px-8 shadow-sm sticky top-0 z-50">
       <div class="navbar-start">
-        <a
-          href="./index.html"
-          class="btn btn-ghost text-xl font-display flex items-center gap-2"
-        >
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-ghost md:hidden">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-10 mt-3 w-52 p-2 shadow"
+          >
+            <li><a href="./index.html">Accueil</a></li>
+            <li>
+              <a href="./jeu.html" class="menu-active font-bold">Le Jeu</a>
+            </li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <a href="./index.html" class="btn btn-ghost flex items-center gap-2">
           <img
             src="./src/assets/images/unicorn_logo.png"
             alt="Logo Chasse à la Perle"
             class="w-8 h-8"
           />
-          <span class="font-display text-4xl font-bold">Chasse à la Perle</span>
+          <span class="font-display text-3xl md:text-4xl font-bold"
+            >Chasse à la Perle</span
+          >
         </a>
       </div>
 
       <div class="navbar-center hidden md:flex">
         <ul class="menu menu-horizontal px-1 gap-2">
           <li><a href="./index.html">Accueil</a></li>
-          <li><a href="./jeu.html">Le Jeu</a></li>
+          <li><a href="./jeu.html" class="menu-active font-bold">Le Jeu</a></li>
           <li><a href="./contact.html">Contact</a></li>
         </ul>
       </div>
+      <!--audio-->
 
-      <div class="navbar-end gap-3">
-        <!-- Bouton Son (activer/désactiver) -->
-        <button
-          id="btn-audio"
-          class="btn btn-circle btn-ghost"
-          aria-label="Activer ou désactiver le son"
-          title="Son"
-        >
-          🔊
+      <div class="navbar-end gap-2">
+        <button id="btn-audio" class="btn btn-circle btn-ghost" title="Musique">
+          <i data-lucide="volume-x" class="w-5 h-5"></i>
         </button>
+        <!-- theme dark -->
 
-        <!-- Theme Controller daisyUI -->
         <label class="swap swap-rotate btn btn-circle btn-ghost">
-          <input type="checkbox" class="theme-controller" value="dark" />
-          <!-- Icône Soleil -->
-          <svg
-            class="swap-off h-6 w-6 fill-current"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
-            />
-          </svg>
-          <!-- Icône Lune -->
-          <svg
-            class="swap-on h-6 w-6 fill-current"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
-            />
-          </svg>
+          <input
+            type="checkbox"
+            id="theme-toggle"
+            class="theme-controller"
+            value="dark"
+          />
+          <i data-lucide="sun" class="swap-off w-5 h-5"></i>
+          <i data-lucide="moon" class="swap-on w-5 h-5"></i>
         </label>
       </div>
     </header>
 
-    <!-- MAIN -->
-    <main class="grow container mx-auto px-4 py-8">
-      <!-- Contenu spécifique à la page -->
+    <!-- main -->
+    <main id="page-jeu" class="grow">
+      <!--intro -->
+      <section class="container mx-auto px-4 py-16 text-center max-w-4xl">
+        <!-- little bunny -->
+        <i
+          id="svg-lapin"
+          data-lucide="rabbit"
+          class="w-16 h-16 mx-auto mb-4 text-primary"
+        ></i>
+
+        <h1 class="font-display text-6xl md:text-8xl font-bold mb-4">
+          À propos du jeu
+        </h1>
+        <p class="text-lg md:text-xl opacity-90 leading-relaxed">
+          Dans <strong>Chasse à la Perle</strong>, Ta licorne Perle se fait
+          enlever par les ennemis, les Échos. Tu devras traverser une île
+          flottante afin de te retrouver dans leur monde et sauver ta licorne!
+        </p>
+      </section>
+
+      <!-- mecaniques -->
+      <section class="container mx-auto px-4 py-10 max-w-6xl">
+        <h2 class="font-display text-5xl font-bold text-center mb-10">
+          Les mécaniques
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="carte-jeu card bg-base-200 shadow-md">
+            <div class="card-body items-center text-center">
+              <i data-lucide="compass" class="w-10 h-10 text-primary mb-2"></i>
+              <h3 class="card-title text-xl">Exploration</h3>
+              <p class="opacity-85">
+                Explorez deux îles flottantes remplies de trésors cachés.
+              </p>
+            </div>
+          </article>
+
+          <article class="carte-jeu card bg-base-200 shadow-md">
+            <div class="card-body items-center text-center">
+              <i data-lucide="sparkles" class="w-10 h-10 text-primary mb-2"></i>
+              <h3 class="card-title text-xl">Collecte de gemmes</h3>
+              <p class="opacity-85">
+                Trouvez toutes les gemmes eparpillées dans le niveau pour
+                débloquer le portail vers le monde des Échos!
+              </p>
+            </div>
+          </article>
+
+          <article class="carte-jeu card bg-base-200 shadow-md">
+            <div class="card-body items-center text-center">
+              <i
+                data-lucide="shield-alert"
+                class="w-10 h-10 text-primary mb-2"
+              ></i>
+              <h3 class="card-title text-xl">Défis & Obstacles</h3>
+              <p class="opacity-85">
+                Se battre courageusement contre les Échos pour venir au secours
+                de votre licorne Perle!
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- commandes -->
+      <section
+        id="section-commandes"
+        class="container mx-auto px-4 py-16 max-w-4xl"
+      >
+        <h2 class="font-display text-5xl font-bold text-center mb-10">
+          Commandes
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- WASD -->
+          <div
+            class="card bg-base-200/80 border border-primary/20 shadow-lg h-full"
+          >
+            <div
+              class="card-body items-center justify-center text-center gap-6 py-8"
+            >
+              <div class="flex items-center gap-2 text-primary">
+                <i data-lucide="move" class="w-5 h-5"></i>
+                <p class="font-bold uppercase tracking-wider text-sm">
+                  Déplacement
+                </p>
+              </div>
+
+              <div class="flex flex-col items-center gap-2">
+                <kbd
+                  class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+                >
+                  W
+                </kbd>
+                <div class="flex gap-2">
+                  <kbd
+                    class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+                  >
+                    A
+                  </kbd>
+                  <kbd
+                    class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+                  >
+                    S
+                  </kbd>
+                  <kbd
+                    class="kbd touche-kbd w-14 h-14 text-xl font-bold bg-base-100 border-primary/30 shadow-sm"
+                  >
+                    D
+                  </kbd>
+                </div>
+              </div>
+
+              <p class="text-sm opacity-75">
+                Utilisez les touches <strong>W A S D</strong> pour se déplacer.
+              </p>
+            </div>
+          </div>
+
+          <!-- actions -->
+          <ul class="space-y-4 w-full">
+  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
+    <span>Sauter</span>
+    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
+      Espace
+    </kbd>
+  </li>
+  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
+    <span>Ramasser</span>
+    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
+      Se rapprocher
+    </kbd>
+  </li>
+  <li class="flex items-center justify-between gap-4 border-b border-base-300 pb-3">
+    <span>Menu Pause</span>
+    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
+      Échap
+    </kbd>
+  </li>
+  <li class="flex items-center justify-between gap-4">
+    <span>Combattre</span>
+    <kbd class="kbd touche-kbd px-4 h-11 font-bold bg-base-100 border-primary/30 shadow-sm whitespace-nowrap">
+      Clic droit
+    </kbd>
+  </li>
+</ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- galerie -->
+      <section class="container mx-auto px-4 py-10 max-w-6xl">
+        <h2 class="font-display text-5xl font-bold text-center mb-10">
+          Aperçu du jeu
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+            <img
+              src="./src/assets/images/capture_1.webp"
+              alt="Capture d'écran 1 de Chasse à la Perle"
+              loading="lazy"
+              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+            />
+          </figure>
+          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+            <img
+              src="./src/assets/images/capture_2.webp"
+              alt="Capture d'écran 2 de Chasse à la Perle"
+              loading="lazy"
+              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+            />
+          </figure>
+          <figure class="rounded-box overflow-hidden shadow-md bg-base-200">
+            <img
+              src="./src/assets/images/capture_3.webp"
+              alt="Capture d'écran 3 de Chasse à la Perle"
+              loading="lazy"
+              class="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+            />
+          </figure>
+        </div>
+      </section>
+
+    <!-- Carte itch.io -->
+<section class="container mx-auto px-4 py-16 max-w-2xl">
+  <div id="carte-itch" class="card bg-base-200 shadow-md w-full">
+    <div class="card-body">
+      <h2 class="card-title font-display text-4xl">Chasse à la Perle!</h2>
+      <p>Jouez maintenant!</p>
+
+      <!-- itch.io -->
+      <div class="my-4 w-full overflow-hidden rounded-box">
+        <iframe
+          frameborder="0"
+          src="https://itch.io/embed/5402892?border_width=2&amp;bg_color=f4cdf3&amp;fg_color=a82bf4&amp;link_color=c7e3fe&amp;border_color=ab7cee"
+          width="100%"
+          height="169"
+          title="Widget itch.io — Chasse à la Perle"
+        >
+          <a href="https://fruitbunniess.itch.io/chasse-a-la-perle">
+            Chasse à la Perle by Fruitbunniess
+          </a>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+        </div>
+      </div>
     </main>
 
-    <!-- FOOTER -->
+    <!-- FOOTER COMMUN -->
     <footer
       class="footer footer-center bg-base-200 text-base-content p-6 text-sm"
     >
       <div>
-        <p>Projet étudiant réalisé par Prénom Nom.</p>
+        <p>Projet étudiant réalisé par Sara Pop.</p>
         <p>Techniques d'intégration multimédia, Collège Montmorency.</p>
         <p>Non affilié aux titulaires des droits.</p>
       </div>

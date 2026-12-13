@@ -69,4 +69,51 @@ export function initAnimations() {
       });
     });
   }
+  // 4. Animations de la page Le Jeu (jeu.html)
+  if (document.querySelector("#page-jeu")) {
+    // lapin qui saute
+    if (document.querySelector("#svg-lapin")) {
+      gsap.to("#svg-lapin", {
+        alpha: 0.8,
+        y: -14,
+        scale: 1.08,
+        duration: 0.7,
+        ease: "power2.out",
+        repeat: -1,
+        yoyo: true,
+      });
+    }
+
+    // cartes mechaniques
+    if (document.querySelector(".carte-jeu")) {
+      gsap.from(".carte-jeu", {
+        y: 50,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".carte-jeu",
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }
+
+    // Apparition des touches de clavier (kbd)
+    if (document.querySelector(".touche-kbd")) {
+      gsap.from(".touche-kbd", {
+        scale: 0.6,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+          trigger: "#section-commandes",
+          start: "top 75%",
+          once: true,
+        },
+      });
+    }
+  }
 }
