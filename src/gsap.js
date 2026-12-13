@@ -69,7 +69,7 @@ export function initAnimations() {
       });
     });
   }
-  // 4. Animations de la page Le Jeu (jeu.html)
+  // jeu
   if (document.querySelector("#page-jeu")) {
     // lapin qui saute
     if (document.querySelector("#svg-lapin")) {
@@ -101,7 +101,7 @@ export function initAnimations() {
       });
     }
 
-    // Apparition des touches de clavier (kbd)
+    // touches clavier
     if (document.querySelector(".touche-kbd")) {
       gsap.from(".touche-kbd", {
         scale: 0.6,
@@ -116,5 +116,38 @@ export function initAnimations() {
         },
       });
     }
+  }
+  // contact
+  if (document.querySelector("#page-contact")) {
+    const tlContact = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tlContact.from("#page-contact section:first-child > *", {
+      y: 25,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.12,
+    });
+
+    tlContact.from(
+      "#carte-contact",
+      {
+        y: 35,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.65,
+      },
+      "-=0.3",
+    );
+
+    tlContact.from(
+      "#form-contact .fieldset, #btn-envoyer",
+      {
+        y: 18,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.08,
+      },
+      "-=0.35",
+    );
   }
 }

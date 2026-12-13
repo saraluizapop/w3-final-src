@@ -2,7 +2,59 @@ import "@fontsource-variable/archivo";
 import "@fontsource/tangerine/400.css";
 import "@fontsource/tangerine/700.css";
 import "./style.css";
+import PhotoSwipeLightbox from "photoswipe/lightbox";
+import "photoswipe/style.css";
+import { createIcons, icons } from "lucide";
+import { initAnimations } from "./gsap.js";
+import emailjs from "@emailjs/browser";
+// email JS
+const formContact = document.querySelector("#form-contact");
+if (formContact) {
+  const btnEnvoyer = document.querySelector("#btn-envoyer");
+  const statut = document.querySelector("#contact-statut");
 
+  emailjs.init({
+    publicKey: "Y4KiuaanaAHGXG0xj",
+  });
+
+  formContact.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    btnEnvoyer.disabled = true;
+    btnEnvoyer.innerHTML =
+      '<span class="loading loading-spinner loading-sm"></span> Envoi en cours...';
+    statut.classList.add("hidden");
+
+    try {
+      await emailjs.sendForm(
+        "service_ph3iu0f",
+        "template_175ms3d",
+        formContact,
+      );
+
+      statut.textContent = "Merci ! Votre message a bien été envoyé.";
+      statut.className = "alert alert-success text-sm";
+      formContact.reset();
+    } catch (erreur) {
+      console.error("Erreur EmailJS :", erreur);
+      statut.textContent =
+        "Oups ! Une erreur s'est produite lors de l'envoi. Réessayez plus tard.";
+      statut.className = "alert alert-error text-sm";
+    } finally {
+      btnEnvoyer.disabled = false;
+      btnEnvoyer.innerHTML = "Envoyer le message";
+    }
+  });
+}
+// Galerie PhotoSwipe
+if (document.querySelector("#galerie-jeu")) {
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#galerie-jeu",
+    children: "a",
+    pswpModule: () => import("photoswipe"),
+  });
+  lightbox.init();
+}
 // ==========================================
 // 1. CODE COMMUN À TOUTES LES PAGES
 // ==========================================
@@ -28,12 +80,6 @@ if (document.querySelector("#parallaxe")) {
 if (document.querySelector("#form-contact")) {
   // Animations ou validation pour contact.html
 }
-import "@fontsource-variable/archivo";
-import "@fontsource/tangerine/400.css";
-import "@fontsource/tangerine/700.css";
-import "./style.css";
-import { createIcons, icons } from "lucide";
-import { initAnimations } from "./gsap.js";
 
 // Décommente quand tes fichiers audio seront dans src/assets/audio/ :
 // import musiqueUrl from './assets/audio/musique.mp3';
