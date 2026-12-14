@@ -150,4 +150,25 @@ export function initAnimations() {
       "-=0.35",
     );
   }
+  // flourish
+  if (document.querySelector(".flourish-video")) {
+    gsap.fromTo(
+      ".flourish-video",
+      {
+        clipPath: "inset(0% 0% 100% 0%)",
+        opacity: 0.3,
+      },
+      {
+        clipPath: "inset(0% 0% 0% 0%)",
+        opacity: 0.85,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".flourish-video",
+          start: "top 85%",
+          end: "bottom 55%",
+          scrub: 1,
+        },
+      },
+    );
+  }
 }
