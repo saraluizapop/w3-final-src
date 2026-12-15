@@ -11,7 +11,7 @@
     <title>Contact — Chasse à la Perle</title>
   </head>
   <body
-    class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content"
+    class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content"data-barba="wrapper"
   >
     <!-- Header + header mobile-->
     <header class="navbar bg-base-200 px-4 lg:px-8 shadow-sm sticky top-0 z-50">
@@ -29,10 +29,10 @@
             tabindex="0"
             class="menu menu-sm dropdown-content bg-base-200 rounded-box z-10 mt-3 w-52 p-2 shadow"
           >
-            <li><a href="./index.html">Accueil</a></li>
-            <li><a href="./jeu.html">Le Jeu</a></li>
+            <li><a href="./index.html" class="sfx-clic">Accueil</a></li>
+            <li><a href="./jeu.html" class="sfx-clic">Le Jeu</a></li>
             <li>
-              <a href="./contact.html" class="menu-active font-bold">Contact</a>
+              <a href="./contact.html" class="menu-active font-bold sfx-clic">Contact</a>
             </li>
           </ul>
         </div>
@@ -50,24 +50,24 @@
 
       <div class="navbar-center hidden md:flex">
         <ul class="menu menu-horizontal px-1 gap-2">
-          <li><a href="./index.html">Accueil</a></li>
-          <li><a href="./jeu.html">Le Jeu</a></li>
+          <li><a href="./index.html" class="sfx-clic">Accueil</a></li>
+          <li><a href="./jeu.html" class="sfx-clic">Le Jeu</a></li>
           <li>
-            <a href="./contact.html" class="menu-active font-bold">Contact</a>
+            <a href="./contact.html" class="menu-active font-bold sfx-clic">Contact</a>
           </li>
         </ul>
       </div>
 
       <!--audio-->
-      <div class="navbar-end gap-2">
-        <button
-          id="btn-audio"
-          class="btn btn-circle btn-ghost"
-          title="Musique"
-          aria-label="Musique"
-        >
-          <i data-lucide="volume-x" class="w-5 h-5"></i>
-        </button>
+       <div class="navbar-end gap-2"></div>
+      <button
+  id="btn-audio"
+  class="btn btn-circle btn-ghost"
+  title="Musique"
+>
+  <i id="icone-son-off" data-lucide="volume-x" class="w-5 h-5"></i>
+  <i id="icone-son-on" data-lucide="volume-2" class="w-5 h-5 hidden"></i>
+</button>
         <!-- theme dark -->
         <label
           class="swap swap-rotate btn btn-circle btn-ghost"
@@ -86,7 +86,7 @@
     </header>
 
     <!-- main -->
-    <main id="page-contact" class="grow">
+    <main id="page-contact" data-barba="container" data-barba-namespace="contact"class="grow">
       <!-- intro -->
       <section class="container mx-auto px-4 pt-12 pb-6 text-center max-w-3xl">
         <span

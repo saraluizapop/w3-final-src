@@ -12,7 +12,7 @@ export function initAnimations() {
         scrollTrigger: {
           trigger: "#parallaxe",
           start: "top top",
-          end: "+=1000",
+          end: "+=2000",
           scrub: 1,
           pin: true,
         },

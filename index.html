@@ -11,7 +11,7 @@
     <title>Accueil — Chasse à la Perle</title>
   </head>
   <body
-    class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content"
+    class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content"data-barba="wrapper"
   >
     <!-- HEADER-->
     <header class="navbar bg-base-200 px-4 lg:px-8 shadow-sm sticky top-0 z-50">
@@ -31,10 +31,10 @@
             class="menu menu-sm dropdown-content bg-base-200 rounded-box z-10 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <a href="./index.html" class="menu-active font-bold">Accueil</a>
+              <a href="./index.html" class="menu-active font-bold sfx-clic">Accueil</a>
             </li>
-            <li><a href="./jeu.html">Le Jeu</a></li>
-            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./jeu.html" class="sfx-clic">Le Jeu</a></li>
+            <li><a href="./contact.html" class="sfx-clic">Contact</a></li>
           </ul>
         </div>
         <!-- Logo + Titre -->
@@ -50,24 +50,23 @@
       <div class="navbar-center hidden md:flex">
         <ul class="menu menu-horizontal px-1 gap-2">
           <li>
-            <a href="./index.html" class="menu-active font-bold">Accueil</a>
+            <a href="./index.html" class="menu-active font-bold sfx-clic">Accueil</a>
           </li>
-          <li><a href="./jeu.html">Le Jeu</a></li>
-          <li><a href="./contact.html">Contact</a></li>
+          <li><a href="./jeu.html" class="sfx-clic">Le Jeu</a></li>
+          <li><a href="./contact.html" class="sfx-clic">Contact</a></li>
         </ul>
       </div>
 
       <!-- boutons son et thème -->
-      <div class="navbar-end gap-2">
-        <button
-          id="btn-audio"
-          class="btn btn-circle btn-ghost"
-          aria-label="Activer ou couper la musique"
-          title="Musique"
-        >
-          <i data-lucide="volume-x" class="w-5 h-5"></i>
-        </button>
-
+       <div class="navbar-end gap-2"></div>
+      <button
+  id="btn-audio"
+  class="btn btn-circle btn-ghost"
+  title="Musique"
+>
+  <i id="icone-son-off" data-lucide="volume-x" class="w-5 h-5"></i>
+  <i id="icone-son-on" data-lucide="volume-2" class="w-5 h-5 hidden"></i>
+</button>
         <label
           class="swap swap-rotate btn btn-circle btn-ghost"
           aria-label="Changer de thème"
@@ -84,7 +83,7 @@
       </div>
     </header>
 
-    <main id="page-accueil" class="grow">
+    <main id="page-accueil" data-barba="container" data-barba-namespace="accueil" class="grow">
       <!-- parallaxe -->
       <section id="parallaxe" class="relative h-screen w-full overflow-hidden">
         <img
@@ -135,7 +134,7 @@
                   width="100%"
                   height="169"
                 >
-                  <a href="https://fruitbunniess.itch.io/chasse-a-la-perle">
+                  <a class="sfx-clic" href="https://fruitbunniess.itch.io/chasse-a-la-perle">
                     Chasse à la Perle by Fruitbunniess
                   </a>
                 </iframe>
@@ -146,7 +145,7 @@
           <!-- infos lancement -->
           <div class="space-y-6">
             <h2
-              class="texte-ecriture font-display text-5xl font-bold min-h-[3.5rem]"
+              class="texte-ecriture font-display text-5xl font-bold min-h-14"
             >
               Lancement du jeu
             </h2>
